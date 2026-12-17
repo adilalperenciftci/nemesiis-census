@@ -1,0 +1,9 @@
+// Requires process attribution and HTTP inspection. TLS can hide the request.
+DeviceNetworkEvents
+| where Timestamp >= ago(30d)
+| where ActionType == "HttpConnectionInspected" and InitiatingProcessFileName =~ "w3wp.exe"
+| extend Details=parse_json(AdditionalFields)
+| extend HttpHost=tolower(tostring(Details.host)), Method=tostring(Details.method)
+| where isnotempty(Method) and HttpHost matches regex @"^raw\.githubusercontent\.com\.?(?::[0-9]+)?$"
+| project Timestamp, DeviceId, DeviceName, ReportId, InitiatingProcessId, InitiatingProcessFileName,
+          HttpHost, Method, RemoteIP, RemotePort

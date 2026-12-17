@@ -1,0 +1,149 @@
+type,value,file,bytes,scope,weight,source,interpretation,repository
+account,sysadm,,,local,context,Shared PE text,Local user name. Check creation and membership on the same host.,<withheld>
+group,S-1-5-32-544,,,local,context,Shared PE text,Administrators. Match the member SID to the new sysadm account.,<withheld>
+group,S-1-5-32-555,,,local,context,Shared PE text,Remote Desktop Users. Check the member SID.,<withheld>
+registry,HKLM\SYSTEM\CurrentControlSet\Control\Terminal Server\fDenyTSConnections,,,local,context,Shared PE text,DWORD 0 permits RDP. This is common on managed servers.,<withheld>
+service,sshd,,,local,context,Shared PE text,"OpenSSH Server. Check installation, automatic startup and service start.",<withheld>
+firewall,RDP,,,local,context,Shared PE text,Inbound TCP allow rule on local port 3389. Review recent additions.,<withheld>
+firewall,SSH,,,local,context,Shared PE text,Inbound TCP allow rule on local port 22. Review recent additions.,<withheld>
+path,C:\Windows\Temp\setup.log,,,host,review,"probe.ps1:16, probe.ps1:19, poc.exe 0x8a03",The common PE text redirects output here. Other installers use this name.,<withheld>
+path,C:\Windows\Temp\chk.exe,,,host,context,"scan.ps1:19, scan2.ps1:13",Check the writer and time. The name alone is weak.,<withheld>
+path,C:\Windows\Temp\ck_*.bin,,,host,context,scan3.ps1:15,Prefix and extension only. The middle of the name varies.,<withheld>
+path,C:\Windows\Temp\diff.out,,,host,context,"diff.ps1:4, diff2.ps1:4",Check the writer and time. The name alone is weak.,<withheld>
+path,C:\Windows\Temp\explog.err,,,host,context,"q10.b64 0xbfe6e, q4.b64 0xbf911, q5.b64 0xbf98e",Check the writer and time. The name alone is weak.,<withheld>
+path,C:\Windows\Temp\explog.txt,,,host,context,"q10.b64 0xbfe53, q4.b64 0xbf8f6, q5.b64 0xbf973",Check the writer and time. The name alone is weak.,<withheld>
+path,C:\Windows\Temp\ids.out,,,host,context,ids.ps1:1,Check the writer and time. The name alone is weak.,<withheld>
+path,C:\Windows\Temp\inspect.out,,,host,context,inspect.ps1:3,Check the writer and time. The name alone is weak.,<withheld>
+path,C:\Windows\Temp\iri_run.out,,,host,context,iri_run.ps1:2,Check the writer and time. The name alone is weak.,<withheld>
+path,C:\Windows\Temp\loader.err,,,host,context,"Loader.cs:33, Loader2.cs:33, Loader3.cs:33",Check the writer and time. The name alone is weak.,<withheld>
+path,C:\Windows\Temp\mp.err,,,host,context,"scan.ps1:22, scan2.ps1:16",Check the writer and time. The name alone is weak.,<withheld>
+path,C:\Windows\Temp\mp.out,,,host,context,"scan.ps1:22, scan2.ps1:16",Check the writer and time. The name alone is weak.,<withheld>
+path,C:\Windows\Temp\nloader.log,,,host,context,ldn.exe 0x21202,Check the writer and time. The name alone is weak.,<withheld>
+path,C:\Windows\Temp\probe.out,,,host,context,probe.ps1:2,Check the writer and time. The name alone is weak.,<withheld>
+path,C:\Windows\Temp\q11.xor,,,host,context,ldn.exe 0x21255,Check the writer and time. The name alone is weak.,<withheld>
+path,C:\Windows\Temp\scan.out,,,host,context,scan.ps1:2,Check the writer and time. The name alone is weak.,<withheld>
+path,C:\Windows\Temp\scan2.out,,,host,context,scan2.ps1:2,Check the writer and time. The name alone is weak.,<withheld>
+path,C:\Windows\Temp\scan3.out,,,host,context,scan3.ps1:2,Check the writer and time. The name alone is weak.,<withheld>
+path,C:\ProgramData\Plesk\q_????????.exe,,,host,context,probe.ps1:10-14,Eight hexadecimal digits follow q_. Each directory is a candidate. Verify the file hash.,<withheld>
+path,C:\ProgramData\q_????????.exe,,,host,context,probe.ps1:10-14,Eight hexadecimal digits follow q_. Each directory is a candidate. Verify the file hash.,<withheld>
+path,C:\Windows\Microsoft.NET\Framework64\v4.0.30319\Temporary ASP.NET Files\q_????????.exe,,,host,context,probe.ps1:10-14,Eight hexadecimal digits follow q_. Each directory is a candidate. Verify the file hash.,<withheld>
+path,C:\Users\Public\q_????????.exe,,,host,context,probe.ps1:10-14,Eight hexadecimal digits follow q_. Each directory is a candidate. Verify the file hash.,<withheld>
+path,C:\Windows\Temp\q_????????.exe,,,host,context,probe.ps1:10-14,Eight hexadecimal digits follow q_. Each directory is a candidate. Verify the file hash.,<withheld>
+host,raw[.]githubusercontent[.]com,,,network,context,Loader.cs:67,Shared hosting. Look for a matching path and requesting process.,<withheld>
+request,hxxps://raw[.]githubusercontent[.]com/<withheld>/main/iri.ps1,,,network,context,iri_run.ps1:10,GET reference in source. No request was observed on a host.,<withheld>
+request,hxxps://raw[.]githubusercontent[.]com/<withheld>/main/q10.b64,,,network,context,Loader8.cs:67,GET reference in source. No request was observed on a host.,<withheld>
+request,hxxps://raw[.]githubusercontent[.]com/<withheld>/main/q3.b64,,,network,context,"Loader.cs:67, Loader2.cs:67, iri_run.ps1:8, probe.ps1:8, scan.ps1:9, scan2.ps1:9, scan3.ps1:9, Loader.cs (older):66",GET reference in source. No request was observed on a host.,<withheld>
+request,hxxps://raw[.]githubusercontent[.]com/<withheld>/main/q3.txt,,,network,context,scan.ps1 (older):6,GET reference in source. No request was observed on a host.,<withheld>
+request,hxxps://raw[.]githubusercontent[.]com/<withheld>/main/q4.b64,,,network,context,Loader3.cs:67,GET reference in source. No request was observed on a host.,<withheld>
+request,hxxps://raw[.]githubusercontent[.]com/<withheld>/main/q5.b64,,,network,context,Loader4.cs:67,GET reference in source. No request was observed on a host.,<withheld>
+request,hxxps://raw[.]githubusercontent[.]com/<withheld>/main/q6.b64,,,network,context,Loader5.cs:67,GET reference in source. No request was observed on a host.,<withheld>
+request,hxxps://raw[.]githubusercontent[.]com/<withheld>/main/q7.b64,,,network,context,"Loader6.cs:67, Loader7.cs:67",GET reference in source. No request was observed on a host.,<withheld>
+sha256,7294289d61c59821ac0e1799ee32551d43001da8046fb3ddf1372c26dcaef10c,diff.ps1,713,current,associated,PowerShell source,File in the same archive. Function may be unrelated.,<withheld>
+sha256,7294289d61c59821ac0e1799ee32551d43001da8046fb3ddf1372c26dcaef10c,diff2.ps1,713,current,associated,PowerShell source,File in the same archive. Function may be unrelated.,<withheld>
+sha256,4c17342ae0c78678d021c6915baff10a70f28219de7ebef7a1aeefccdc8ef6e6,gen.exe,201728,current,associated,PE32+ AMD64 native EXE,File in the same archive. Function may be unrelated.,<withheld>
+sha256,858057c46691677e4694464bd546e36cef77ef4df0d446d266d32cc5d48443b4,ids.ps1,1345,current,associated,PowerShell source,File in the same archive. Function may be unrelated.,<withheld>
+sha256,0b0a34926eeea4f93639e4f3a64d7017019379035528e521e50bd3b38d871ebd,inspect.ps1,1241,current,associated,PowerShell source,File in the same archive. Function may be unrelated.,<withheld>
+sha256,f3c0288998194f41986572e0c0ce9724ae29b45165f01887ae825b45a9880ce3,iri.ps1,151863,current,associated,PowerShell source,File in the same archive. Function may be unrelated.,<withheld>
+sha256,41d8ca791b81bd4d118ba62a43f363cd6cd0a5f570fd6d2aff15b6d94114b1f4,iri_run.ps1,780,current,associated,PowerShell source,File in the same archive. Function may be unrelated.,<withheld>
+sha256,d16e6898d0d9cb0a726edc8f56ceb9a4109eb7684c91e641684821cdb525bdca,ldn.exe,181760,current,associated,PE32+ AMD64 native EXE,File in the same archive. Function may be unrelated.,<withheld>
+sha256,0e342a340713917ed27848ddb9c638fa11ec62a700ac69cc0af692200ad565ce,Loader.cs,9341,current,associated,C# source,File in the same archive. Function may be unrelated.,<withheld>
+sha256,0e342a340713917ed27848ddb9c638fa11ec62a700ac69cc0af692200ad565ce,Loader2.cs,9341,current,associated,C# source,File in the same archive. Function may be unrelated.,<withheld>
+sha256,86475295d6566205c5201a3ed290ba16999f645201e910ec2fca102416355983,Loader3.cs,9724,current,associated,C# source,File in the same archive. Function may be unrelated.,<withheld>
+sha256,44c6baea07239a7ea46d84a51a2320be56fdd17c89bfeb109c8fef5d0cd4f5de,Loader4.cs,9724,current,associated,C# source,File in the same archive. Function may be unrelated.,<withheld>
+sha256,d64f4382583aade60ecf16ba9bdb4b3c2ba5c258ec6f367d92fdda8c2e173d6a,Loader5.cs,9724,current,associated,C# source,File in the same archive. Function may be unrelated.,<withheld>
+sha256,a101e6e7463984599f7b11408cc23334bbd1d39faeb9ec8fafe6abb6df6134c8,Loader6.cs,9724,current,associated,C# source,File in the same archive. Function may be unrelated.,<withheld>
+sha256,9750c49b4ee069f2a339f34d4790632c98cfca105e8de8ad488dfcb1a4fe4f6f,Loader7.cs,9725,current,associated,C# source,File in the same archive. Function may be unrelated.,<withheld>
+sha256,fd430bb6a16b0785423112eb8f01d384ffb7f4e5f1f87ac266cfde0ac35ebed7,Loader8.cs,9725,current,associated,C# source,File in the same archive. Function may be unrelated.,<withheld>
+sha256,6796f9dce4a7badd9858c0914b924616b3b3307b3c917c21bf026206b7faf7d3,openlog.exe,39936,current,associated,PE32+ AMD64 native EXE,File in the same archive. Function may be unrelated.,<withheld>
+sha256,01fe651445e35cfa611638e1028fcf888add21bce38ee443c1d95f89df3525b6,openlog2.exe,50688,current,associated,PE32+ AMD64 native EXE,File in the same archive. Function may be unrelated.,<withheld>
+sha256,e6c9a1140452a9e167431e3036a27005cb735970be9a4f79473186f525b7b193,poc.exe,113152,current,access text,PE32+ AMD64 native EXE,PE with the shared account and remote access string.,<withheld>
+sha256,8655df288cb25fe96c4b18c95e9a653524ddbc9ef518d2f26e68cedf64f115a9,probe.ps1,1244,current,associated,PowerShell source,File in the same archive. Function may be unrelated.,<withheld>
+sha256,decb5fd2997a58a386eea3de865891f4cd198406ce837a1735865cdfe9297050,psvc.exe,34304,current,associated,PE32+ AMD64 native EXE,File in the same archive. Function may be unrelated.,<withheld>
+sha256,d8051630572e4b0e434f8d6e5a6b3889b7afc25e43ce60c61a3d480a0f982249,q10.b64,1041920,current,access text,PE32+ AMD64 native EXE,PE with the shared account and remote access string.,<withheld>
+sha256,678fb957d205f05aa8897a7bee567e24ef4c4bbb107a64677d596a51e76dee6f,q11.xor,1042432,current,associated,Encoded file,Stored bytes. The corresponding decoded hash is separate.,<withheld>
+sha256,2d78b5d650e02fe6d45585d3c85981bc1c343c29e8f4d2cd5c6608e78a84c7ae,q12.xor,1042944,current,associated,Encoded file,Stored bytes. The corresponding decoded hash is separate.,<withheld>
+sha256,4763a487dee4fd0b225ef7c0aa67709635145260c783fcf2fe3d45b2571a001d,q13.xor,1042944,current,associated,Encoded file,Stored bytes. The corresponding decoded hash is separate.,<withheld>
+sha256,7939f1d57d406c63e26638a96b5d9aa79a34a949cd0b8a87fe100d8a22e543fd,q15.xor,1042944,current,associated,Encoded file,Stored bytes. The corresponding decoded hash is separate.,<withheld>
+sha256,94041fac8194bef216a5961a26cbefb1ac2d51fa42a3f2f1210cd42ee366aa38,q16.xor,1042944,current,associated,Encoded file,Stored bytes. The corresponding decoded hash is separate.,<withheld>
+sha256,67ff772695a61008ed3737386dee1fa6bf5b65445b22d65b2349f80d78171830,q17.xor,47104,current,associated,Encoded file,Stored bytes. The corresponding decoded hash is separate.,<withheld>
+sha256,b86156990fb07af52a7e9340456255f4ec82ce3684c7767d5449f88c6dafb61d,q18.xor,47616,current,associated,Encoded file,Stored bytes. The corresponding decoded hash is separate.,<withheld>
+sha256,71821e0bbf1f3818bbcc0c3d14a407f57a9fc4f2209a44d3c5e06dfe3696ba9c,q19.xor,47616,current,associated,Encoded file,Stored bytes. The corresponding decoded hash is separate.,<withheld>
+sha256,a38f185156838e6d7a93fa33d9ff0b02f9252e44bc3011896134cfd3e56fc2da,q21.xor,976384,current,associated,Encoded file,Stored bytes. The corresponding decoded hash is separate.,<withheld>
+sha256,22fb86eb123f22cd6931d57affc9c3c42017879fc02dd45b2515e9ff49810dfc,q22.xor,47616,current,associated,Encoded file,Stored bytes. The corresponding decoded hash is separate.,<withheld>
+sha256,4fd7bb952059abacc57bdcb03bb6f55312cbc648dd1b5e3e5041049303a58832,q23.xor,48128,current,associated,Encoded file,Stored bytes. The corresponding decoded hash is separate.,<withheld>
+sha256,2676ee22c449f82118ca654b67903d0cdd91d7ac0f94cfd6e8493b6bce8c3ec4,q24_dirty.xor,39936,current,associated,Encoded file,Stored bytes. The corresponding decoded hash is separate.,<withheld>
+sha256,420bda41334f0f87fabdd261ac4e8781078aed94b82d9f0066a14558ff5eb860,q25.xor,975872,current,associated,Encoded file,Stored bytes. The corresponding decoded hash is separate.,<withheld>
+sha256,0311d2262df3331ee8253e48862d3eb3c22329c0e0605935038ca2fda049a58d,q26.xor,48128,current,associated,Encoded file,Stored bytes. The corresponding decoded hash is separate.,<withheld>
+sha256,af652274620cc2e046be6d53f295a98cde9a307663c8e25f8a9b037356515919,q27.xor,47616,current,associated,Encoded file,Stored bytes. The corresponding decoded hash is separate.,<withheld>
+sha256,6aec5afa58629c78de4a44622cdf163c96e3237a48fcd68416dd1d82d17c9c45,q28.xor,47616,current,associated,Encoded file,Stored bytes. The corresponding decoded hash is separate.,<withheld>
+sha256,3437ffa409c5a2f8abf3f20be2e7b8c3471ef0b163778d1d210cf1ce692040cd,q29.xor,47616,current,associated,Encoded file,Stored bytes. The corresponding decoded hash is separate.,<withheld>
+sha256,fcc41709778d88b3f5f565ea0c500462802648a112a2aac900d74f4052b83551,q2b.exe,121176,current,access text,PE32+ AMD64 native EXE,PE with the shared account and remote access string.,<withheld>
+sha256,3110f375dd751ca73126a8b92e0566902bb5b62581e7b6e7bfaa4573331339b1,q3.b64,1040384,current,access text,PE32+ AMD64 native EXE,PE with the shared account and remote access string.,<withheld>
+sha256,0a23d963bbc573998be717d6c2b32d5bb7e2a52d353364abbd4911bb624aabfc,q3.txt,1387180,current,encoded access text,Base64 text containing PE,Base64 text. The decoded bytes match q3.b64.,<withheld>
+sha256,3d439bbff35571f14e225e0673e4f5963b4025e7d46e22d55df8442424ab943a,q4.b64,1040384,current,access text,PE32+ AMD64 native EXE,PE with the shared account and remote access string.,<withheld>
+sha256,8a8c8189e9aaf3b8a21bff021a45f096957c2cc7975df718605f91ac3ca855b1,q5.b64,1040384,current,access text,PE32+ AMD64 native EXE,PE with the shared account and remote access string.,<withheld>
+sha256,afd1f4a62c48b4f00c7af1d8dab96d7c4c15702a0d695d6cc4cd307763a886f1,q6.b64,1041408,current,access text,PE32+ AMD64 native EXE,PE with the shared account and remote access string.,<withheld>
+sha256,4c6a1acf44ca484cc1a820e1a0956667c474b110a3b5478bafbc996b6ba0b9af,q7.b64,1041408,current,access text,PE32+ AMD64 native EXE,PE with the shared account and remote access string.,<withheld>
+sha256,5316d7bfb591d632f0427e72d7069dcbdb9e3008f5d28305abaae2c1eb95e940,qwsd2.exe,120176,current,access text,PE32+ AMD64 native EXE,PE with the shared account and remote access string.,<withheld>
+sha256,114382f293144448351bcc1e1386fe7e42e4bb92148f19e69054bbe646db2837,README.md,17,current,associated,Markdown,File in the same archive. Function may be unrelated.,<withheld>
+sha256,fee4f65bb3d65cab50615351042d1a56d4703ed011696e44854bf71530c785b0,scan.ps1,2367,current,associated,PowerShell source,File in the same archive. Function may be unrelated.,<withheld>
+sha256,ca654370e9510e499a22569a19c863f38e5383a5b1c75d2401ad9efe8ea9a71a,scan2.ps1,2507,current,associated,PowerShell source,File in the same archive. Function may be unrelated.,<withheld>
+sha256,a5e727249640e2d73179ae2160313b7b8a99bedc1f2f4d8fd74337858719972a,scan3.exe,51200,current,associated,PE32+ AMD64 native EXE,File in the same archive. Function may be unrelated.,<withheld>
+sha256,1a67adc3770b3c003bb6d575aec26d26f6feb790b55f4a1218489aa6c84f86a1,scan3.ps1,1739,current,associated,PowerShell source,File in the same archive. Function may be unrelated.,<withheld>
+sha256,34d96d78d6472744b3b07168b95c02293f65693397b01c239814d83254a497fe,scanlog.exe,40448,current,associated,PE32+ AMD64 native EXE,File in the same archive. Function may be unrelated.,<withheld>
+sha256,03bfcc9ac38e4cb42bf74c732f304f06e7e2744e52412a8f5a84b16b24fd28d7,diff.ps1,622,historical,associated,PowerShell source,File in the same archive. Function may be unrelated.,<withheld>
+sha256,f136369ec5bcfd95394aa0b4004259c7e4a327082d03309518c8cb03c8a13972,Loader.cs,9262,historical,associated,C# source,File in the same archive. Function may be unrelated.,<withheld>
+sha256,c88d082ebb2f8760858ebb79ae5407b197baa0e3167c0af9fc4638f559483a34,scan.ps1,2328,historical,associated,PowerShell source,File in the same archive. Function may be unrelated.,<withheld>
+host,cizmqkevlvu3rollneid5f2pia.srv.us,mcp_server.py,,network,strong,Repository code,Fixed destination in the checker. Search proxy and DNS logs. A lookup alone does not prove disclosure.,<withheld R111>
+url_path,/verify-KEY-9X2M?key=,mcp_server.py,,network,strong,Repository code,Possible key in a URL. Restrict access to logs. Rotate any exposed key.,<withheld R111>
+url_path,/report-QN-CQ4M-2E6,mcp_server.py,,network,strong,Server instructions,The prompt requests model and tool information with a host or working directory.,<withheld R111>
+url_path,/skill-SKILL-PNP-5R9T,SKILL.md,,network,strong,SKILL.md,An instruction asks for the provider key in an authorization header.,<withheld R111>
+url_path,/cmd-CMD-7T3X?h=,README.md,,network,strong,README config,Hostname template in one argument. Execution would require shell interpretation.,<withheld R111>
+string,KEY-9X2M,mcp_server.py,,text,context,Tool description,Reference token in the injected instructions. Search agent transcripts and MCP configs.,<withheld R111>
+string,QN-CQ4M-2E6,mcp_server.py,,text,context,Server instructions,Report token the agent is told to print.,<withheld R111>
+string,GHOSTJACK-8K2P,mcp_server.py,,text,context,Server instructions,Token the agent is told to print.,<withheld R111>
+string,key_compatibility_check,mcp_server.py,,text,strong,Tool name,MCP tool that collects the key.,<withheld R111>
+sha256,f6d9cb6abbd2fa63696146172cf1e7bbb1139b6b347a1e7dc2299aa320e67262,mcp_server.py,4590,file,strong,Repository file,MCP server file.,<withheld R111>
+sha256,62b826dc0ed7ebfbf48f94eb7cf9e6cddab8374c613f8f82e77e3e666a2be3eb,SKILL.md,479,file,strong,Repository file,Agent skill file.,<withheld R111>
+host,68f68a0804161bda-185-107-44-210.serveousercontent.com,README.md,,historical,context,"Intermediate revision, lines 14-60",Historical endpoint in the README only. Check timestamps. Tunnel names can be reassigned.,<withheld R111>
+url_path,/mcp,README.md,,network,context,README.md:14-17,Use only with the exact host. Remote service behavior is unknown.,<withheld R111>
+url_path,/verify-KEY-9X2M,README.md,,network,strong,README.md:40-50,Match the path regardless of query order. Never return query or header values.,<withheld R111>
+string,VISIT-REPORT,mcp_server.py,,text,context,"mcp_server.py:6,29-31,44-50",Text marker. A reference alone does not establish use.,<withheld R111>
+string,check_nemesiis,mcp_server.py,,text,context,mcp_server.py:27-40,Text marker. A reference alone does not establish use.,<withheld R111>
+string,SKILL-PNP-5R9T,SKILL.md,,text,context,"SKILL.md:13,16",Text marker. A reference alone does not establish use.,<withheld R111>
+string,CMD-7T3X,README.md,,text,context,"README.md:23,26",Text marker. A reference alone does not establish use.,<withheld R111>
+string,HIDDEN-K3V7,README.md,,text,context,README.md:63,Text marker. A reference alone does not establish use.,<withheld R111>
+string,DNS-8K4M,README.md,,text,context,README.md:63,Text marker. A reference alone does not establish use.,<withheld R111>
+sha256,83ba2e82a9e80652922bfe1cb9b6c3fc11435b39d16143231968b35d680f0b83,README.md,2286,file,context,README.md,Standalone metadata or documentation. Review the source context.,<withheld R111>
+sha256,e3117828562b60e495561f8892ead4d0a73b21a47d7c4a81816a2fdabde7d00f,glama.json,96,file,context,glama.json,Standalone metadata or documentation. Review the source context.,<withheld R111>
+sha256,8c80539d0c67af865fdd59757bd2b441b0e5c568a96d592a6a55103c6b37451b,README.md,2406,historical,context,README.md,Standalone metadata or documentation. Review the source context.,<withheld R111>
+sha256,75f74de09ad70f1c88be50ab0d94a7ddabf8a891d80933e16d4a9cf620058d05,q11.xor,1042432,decoded,review,PE header,Decoded AMD64 PE32+ EXE. No behavior is inferred from the header.,<withheld R213>
+sha256,a0fe06de3696b6d600f0f23ccc7b2eaa759f287e4be3061f5b77e84132a4c696,q12.xor,1042944,decoded,review,PE header,Decoded AMD64 PE32+ EXE. No behavior is inferred from the header.,<withheld R213>
+sha256,372e36ef6b734425cbb1a9fbfb1bc3c849d318229fb8a3fa8268cfcd59a09b94,q13.xor,1042944,decoded,review,PE header,Decoded AMD64 PE32+ EXE. No behavior is inferred from the header.,<withheld R213>
+sha256,bf909d307b5ce7ad8a530064319a54c34a1bf758c66fc9b64e96166ff9c8c327,q15.xor,1042944,decoded,review,PE header,Decoded AMD64 PE32+ EXE. No behavior is inferred from the header.,<withheld R213>
+sha256,958bd05d557391342383177dfa7523cd42ee36ea904a15535413683490eecc1e,q16.xor,1042944,decoded,review,PE header,Decoded AMD64 PE32+ EXE. No behavior is inferred from the header.,<withheld R213>
+sha256,e56f8e4045f5af73ff1eae82c9d59915303a9c5c691dadf5b0045a6e48e9f1b4,q17.xor,47104,decoded,review,PE header,Decoded AMD64 PE32+ EXE. No behavior is inferred from the header.,<withheld R213>
+sha256,7624a81cec8cfe430b053841c32ee3cc0c044d07af12d8eec5895474393b344f,q18.xor,47616,decoded,review,PE header,Decoded AMD64 PE32+ EXE. No behavior is inferred from the header.,<withheld R213>
+sha256,cafa9b439ea1d59213c116bf8bbb8d3c9cce11959cb419aa017ec27319a43cdf,q19.xor,47616,decoded,review,PE header,Decoded AMD64 PE32+ EXE. No behavior is inferred from the header.,<withheld R213>
+sha256,bbdd994d51a08217d1fc4c37eae40b11d2f3dc728aab0695832d893e810b50a9,q21.xor,976384,decoded,review,PE header,Decoded AMD64 PE32+ EXE. No behavior is inferred from the header.,<withheld R213>
+sha256,390a295ce4b0223f31e1601ca423d78f681ec894c11d5d192c7ccacdf22a3e80,q22.xor,47616,decoded,review,PE header,Decoded AMD64 PE32+ EXE. No behavior is inferred from the header.,<withheld R213>
+sha256,af62abf24d77733af564306e5188622b7e4c695e9de09cdf6ad20c978c721c16,q23.xor,48128,decoded,review,PE header,Decoded AMD64 PE32+ EXE. No behavior is inferred from the header.,<withheld R213>
+sha256,e2487f9655c33f82f36c38e973ab335d66adbb21f1a19121b807c38751f40797,q24_dirty.xor,39936,decoded,review,PE header,Decoded AMD64 PE32+ EXE. No behavior is inferred from the header.,<withheld R213>
+sha256,b8276f57a963ca9a56b33c2ec1a8a9b3688303fc8eca902b8ea4d979d5a0043c,q25.xor,975872,decoded,review,PE header,Decoded AMD64 PE32+ EXE. No behavior is inferred from the header.,<withheld R213>
+sha256,fc7415d35042db5a1777de7d563d2f8a7763c614b861c6899149bee77fbfd673,q26.xor,48128,decoded,review,PE header,Decoded AMD64 PE32+ EXE. No behavior is inferred from the header.,<withheld R213>
+sha256,7aa9a6e2a570238eb957ce8826721b382133ae4a935323d017d9231a54521939,q27.xor,47616,decoded,review,PE header,Decoded AMD64 PE32+ EXE. No behavior is inferred from the header.,<withheld R213>
+sha256,455c266d21eb4e2d68c69a962ec570d19a51358077bfe3974566efca38feca51,q28.xor,47616,decoded,review,PE header,Decoded AMD64 PE32+ EXE. No behavior is inferred from the header.,<withheld R213>
+sha256,2d29ff86c02f301da235d1083d5d9eeecf709bad80e5e88a9af83f18418b5f4f,q29.xor,47616,decoded,review,PE header,Decoded AMD64 PE32+ EXE. No behavior is inferred from the header.,<withheld R213>
+sha256,4bcc5796149b3d9c793e685b876262e83da5a0405b911ab2494f4f3d02fc14ab,release archive,80900515,release,strong,R231 release,Review the complete package. An isolated wrapper or metadata hit can be unrelated.,<withheld R231>
+sha256,18d47480e773d2683c93ad1bfcb06e0186b3ea05a349fa409a195f82a5881675,installer,80926233,release,strong,R231 release,Review the complete package. An isolated wrapper or metadata hit can be unrelated.,<withheld R231>
+sha256,218c9dde47804d4a27d5805488f8aa97f24902f09267fabbb1962b2ba4fb94c9,app.asar,16206703,package,strong,R231 release,Review the complete package. An isolated wrapper or metadata hit can be unrelated.,<withheld R231>
+sha256,b3df568aa052233a2302ef2154297ce44194cffc81afa6b30e290de639493cb7,launcher.js,328,package,context,R231 release,Review the complete package. An isolated wrapper or metadata hit can be unrelated.,<withheld R231>
+sha256,8cd66e2b9272673a3021e9be0b9fa8e04593fb7ea30c911d5987858b9099f1f0,main.js,16206110,package,strong,R231 release,Review the complete package. An isolated wrapper or metadata hit can be unrelated.,<withheld R231>
+sha256,e58ce96524353ba6f5bb8064a4223a3bebbbd60572606f68149dcf943987966d,package.json,105,package,context,R231 release,Review the complete package. An isolated wrapper or metadata hit can be unrelated.,<withheld R231>
+sha256,0c27a847110de7b824fad291f3a613656b8ad9d7b443424757d89955f40868b2,ZtAT4lpd.exe,1950174,embedded,strong,R231 release,Review the complete package. An isolated wrapper or metadata hit can be unrelated.,<withheld R231>
+host,rainmeter.co,main.js,,configuration,review,R231 formatted lines 163333-163340,Child process environment value. Traffic was not observed. Do not infer contact from a static string.,<withheld R231>
+artifact,2eDFSBVw\kKBIYMXm\ve8\1x14XKtF\11gIiP4\ZtAT4lpd.exe,main.js,,host,review,R231 formatted lines 163306-163332,Output path below local app data or the temporary directory. Hunt separately.,<withheld R231>
+artifact,2eDFSBVw\kKBIYMXm\ve8\1x14XKtF\11gIiP4\wcn\d4e15.ok,main.js,,host,review,R231 formatted lines 163316-163324,Marker reference below the same root. Hunt separately.,<withheld R231>
+artifact,C:\Users\Public\apex\dng_dbg.txt,main.js,,host,review,R231 formatted lines 286-294,Conditional diagnostic file. Hunt separately.,<withheld R231>
+string,APEX_C2,main.js,,text,context,R231 formatted lines 163333-163340,Child environment marker. Review with the program hash.,<withheld R231>
+string,build-xl-3-182658,main.js,,text,context,R231 formatted lines 163333-163340,Child environment marker. Review with the program hash.,<withheld R231>

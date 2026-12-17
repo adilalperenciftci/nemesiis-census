@@ -1,0 +1,21 @@
+title: R111 MCP Checker DNS Lookup
+id: d1c1b458-e309-4da1-ab49-370c23136e21
+status: test
+description: Detects a lookup of either exact R111 host. Review the client and event time before inferring disclosure.
+logsource:
+    category: dns_query
+    product: windows
+detection:
+    selection:
+        QueryName:
+            - 'cizmqkevlvu3rollneid5f2pia.srv.us'
+            - 'cizmqkevlvu3rollneid5f2pia.srv.us.'
+            - '68f68a0804161bda-185-107-44-210.serveousercontent.com'
+            - '68f68a0804161bda-185-107-44-210.serveousercontent.com.'
+    condition: selection
+fields:
+    - Image
+    - QueryName
+falsepositives:
+    - Content inspection or a reassigned tunnel
+level: medium

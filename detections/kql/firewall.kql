@@ -1,0 +1,12 @@
+// A previously unseen registry value approximates a new rule. Confirm Security event 4946.
+DeviceRegistryEvents
+| where Timestamp >= ago(30d) and ActionType == "RegistryValueSet"
+| where RegistryKey endswith @"\Services\SharedAccess\Parameters\FirewallPolicy\FirewallRules"
+| where isempty(PreviousRegistryValueData)
+| extend RuleName=extract(@"(?i)(?:^|\|)Name=(RDP|SSH)(?:\||$)", 1, RegistryValueData)
+| where isnotempty(RuleName)
+| extend LocalPort=extract(@"(?i)(?:^|\|)LPort=([^|]+)", 1, RegistryValueData),
+         Direction=extract(@"(?i)(?:^|\|)Dir=([^|]+)", 1, RegistryValueData),
+         Decision=extract(@"(?i)(?:^|\|)Action=([^|]+)", 1, RegistryValueData)
+| project Timestamp, DeviceId, DeviceName, ReportId, RegistryValueName, RuleName, LocalPort,
+          Direction, Decision, InitiatingProcessFileName

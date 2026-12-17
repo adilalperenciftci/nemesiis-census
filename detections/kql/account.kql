@@ -1,0 +1,18 @@
+// Retain the creation row even when there is no subsequent group event.
+let Created = DeviceEvents
+    | where Timestamp >= ago(30d)
+    | where ActionType == "UserAccountCreated" and AccountName =~ "sysadm"
+    | where isnotempty(AccountSid)
+    | project DeviceId, DeviceName, AccountSid, AccountName, CreatedAt=Timestamp, CreatedReport=ReportId;
+let Elevated = DeviceEvents
+    | where Timestamp >= ago(30d)
+    | where ActionType == "UserAccountAddedToLocalGroup"
+    | extend GroupSid=tostring(parse_json(AdditionalFields).GroupSid)
+    | where GroupSid == "S-1-5-32-544" and isnotempty(AccountSid)
+    | project DeviceId, AccountSid, AddedAt=Timestamp;
+Created
+| join kind=leftouter (Elevated) on DeviceId, AccountSid
+| summarize AdminAt=minif(AddedAt, AddedAt between (CreatedAt .. (CreatedAt + 10m)))
+    by DeviceId, DeviceName, AccountSid, AccountName, CreatedAt, CreatedReport
+| project Timestamp=CreatedAt, DeviceId, DeviceName, ReportId=CreatedReport, AccountSid, AccountName, AdminAt,
+          AddedToAdministrators=isnotnull(AdminAt)

@@ -1,0 +1,24 @@
+title: R111 MCP Checker Proxy Request
+id: c6d8e706-634b-400b-9dc9-21c0dcc1238c
+status: test
+description: Matches an exact host and a known path. Map only the path without query parameters. Suppress raw requests and headers in alerts.
+logsource:
+    category: proxy
+detection:
+    selection:
+        cs-host:
+            - 'cizmqkevlvu3rollneid5f2pia.srv.us'
+            - '68f68a0804161bda-185-107-44-210.serveousercontent.com'
+        cs-uri-stem:
+            - '/mcp'
+            - '/cmd-CMD-7T3X'
+            - '/verify-KEY-9X2M'
+            - '/report-QN-CQ4M-2E6'
+            - '/skill-SKILL-PNP-5R9T'
+    condition: selection
+fields:
+    - cs-host
+    - cs-uri-stem
+falsepositives:
+    - URL inspection or a sandbox visiting the same path
+level: high

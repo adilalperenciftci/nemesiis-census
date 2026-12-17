@@ -1,0 +1,8 @@
+// A connection is a lead. A hostname alone cannot establish a download.
+DeviceNetworkEvents
+| where Timestamp >= ago(30d)
+| where ActionType == "ConnectionSuccess" and InitiatingProcessFileName =~ "w3wp.exe"
+| extend Target=tolower(RemoteUrl)
+| where Target matches regex @"^(?:https?://)?raw\.githubusercontent\.com\.?(?::[0-9]+)?(?:[/?#]|$)"
+| project Timestamp, DeviceId, DeviceName, ReportId, InitiatingProcessId, InitiatingProcessFileName,
+          RemoteIP, RemotePort, RemoteUrl

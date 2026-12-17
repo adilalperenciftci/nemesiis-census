@@ -1,0 +1,9 @@
+DeviceFileEvents
+| where Timestamp >= ago(30d)
+| where ActionType in ("FileCreated", "FileModified")
+| where InitiatingProcessFileName =~ "w3wp.exe"
+| where FileName =~ "setup.log"
+| extend Folder=trim_end(@"\\+", FolderPath)
+| where Folder =~ @"C:\Windows\Temp" or Folder =~ strcat(@"C:\Windows\Temp\", FileName)
+| project Timestamp, DeviceId, DeviceName, ReportId, ActionType, FolderPath, FileName, SHA256,
+          InitiatingProcessId, InitiatingProcessFileName

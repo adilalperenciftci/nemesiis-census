@@ -1,0 +1,66 @@
+title: Sysadm Account Creation
+name: census_account_created
+id: 03a6df0e-b4ef-4d01-a396-9758a32d5993
+status: test
+description: Finds a new sysadm account. Limit the data source to member or standalone servers for local account coverage.
+references:
+    - https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4720
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 4720
+        TargetUserName: 'sysadm'
+    condition: selection
+fields:
+    - Computer
+    - TargetSid
+    - SubjectUserName
+falsepositives:
+    - Approved account creation
+level: medium
+---
+title: Local Administrators Membership Addition for Correlation
+name: census_admin_added
+id: 213f173e-496d-449f-9c9b-f149982ccd50
+status: test
+description: Input for the SID correlation below. Do not alert on this input alone.
+references:
+    - https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4732
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 4732
+        TargetSid: 'S-1-5-32-544'
+    condition: selection
+fields:
+    - Computer
+    - MemberSid
+    - SubjectUserName
+falsepositives:
+    - Routine local group changes
+level: informational
+---
+title: New Sysadm Account Added to Local Administrators
+id: 93d93671-a835-4e96-926b-77523cd560f5
+status: test
+description: Matches a new sysadm account and elevated group membership on the same server within ten minutes.
+correlation:
+    type: temporal_ordered
+    rules:
+        - census_account_created
+        - census_admin_added
+    aliases:
+        Member:
+            census_account_created: TargetSid
+            census_admin_added: MemberSid
+    group-by:
+        - Computer
+        - Member
+    timespan: 10m
+falsepositives:
+    - Approved account provisioning
+level: high

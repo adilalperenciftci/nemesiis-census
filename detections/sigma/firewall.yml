@@ -1,0 +1,24 @@
+title: New Windows Firewall Rule Named RDP or SSH
+id: 80122bb6-52fe-44bb-8a21-0ec18d7dddb0
+status: test
+description: Finds a new local rule with an exact display name. Confirm inbound TCP allow settings separately.
+references:
+    - https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4946
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 4946
+        RuleName:
+            - 'RDP'
+            - 'SSH'
+    condition: selection
+fields:
+    - Computer
+    - RuleId
+    - RuleName
+    - ProfileChanged
+falsepositives:
+    - Planned remote management changes
+level: medium

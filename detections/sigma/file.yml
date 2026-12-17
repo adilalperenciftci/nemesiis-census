@@ -1,0 +1,22 @@
+title: IIS Worker Writes a Selected Windows Temp File
+id: 829249ca-1127-4ee6-8fce-5132d8c01118
+status: test
+description: Finds file creation or overwrite by an IIS worker. Review the file hash and the application pool.
+references:
+    - https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon
+logsource:
+    product: windows
+    category: file_event
+detection:
+    selection:
+        Image|endswith: '\w3wp.exe'
+        TargetFilename:
+            - 'C:\Windows\Temp\setup.log'
+    condition: selection
+fields:
+    - Image
+    - TargetFilename
+    - ProcessGuid
+falsepositives:
+    - A web application that creates an installer log
+level: high

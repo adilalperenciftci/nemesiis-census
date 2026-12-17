@@ -1,0 +1,19 @@
+title: IIS Worker Requests GitHub Raw Content
+id: 6d2bb982-fc20-4500-a765-214aadbe251c
+status: test
+description: Requires process-enriched HTTP logs. Map Image to the sending process and cs-host to the normalized HTTP host.
+logsource:
+    category: proxy
+detection:
+    selection:
+        Image|endswith: '\w3wp.exe'
+        cs-host: 'raw.githubusercontent.com'
+        cs-method|exists: true
+    condition: selection
+fields:
+    - Image
+    - cs-host
+    - cs-method
+falsepositives:
+    - Approved application content updates
+level: medium

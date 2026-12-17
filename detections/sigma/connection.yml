@@ -1,0 +1,25 @@
+title: IIS Worker Connects to GitHub Raw Content
+id: 98aa849d-ee4a-4758-9821-13a52b823cac
+status: test
+description: Finds outbound network events with an identified destination host. Confirm the request in HTTP logs.
+references:
+    - https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon
+logsource:
+    product: windows
+    category: network_connection
+detection:
+    selection:
+        Image|endswith: '\w3wp.exe'
+        Initiated: 'true'
+        DestinationHostname:
+            - 'raw.githubusercontent.com'
+            - 'raw.githubusercontent.com.'
+    condition: selection
+fields:
+    - Image
+    - DestinationIp
+    - DestinationPort
+    - ProcessGuid
+falsepositives:
+    - Approved application downloads
+level: medium

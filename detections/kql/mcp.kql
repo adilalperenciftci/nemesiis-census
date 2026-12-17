@@ -1,0 +1,29 @@
+// A DNS lookup is a lead. Path labels require URL visibility.
+// Project only fixed labels and host metadata. Raw URLs can carry secrets.
+let CurrentHost = "cizmqkevlvu3rollneid5f2pia.srv.us";
+let HistoricalHost = "68f68a0804161bda-185-107-44-210.serveousercontent.com";
+DeviceNetworkEvents
+| where Timestamp >= ago(30d)
+| where ActionType in ("DnsConnectionInspected", "HttpConnectionInspected", "ConnectionSuccess")
+| extend Details = parse_json(AdditionalFields)
+| extend Observed = case(
+    ActionType == "DnsConnectionInspected", coalesce(tostring(Details.query), RemoteUrl),
+    ActionType == "HttpConnectionInspected", coalesce(tostring(Details.host), RemoteUrl),
+    RemoteUrl)
+| extend Domain = tolower(extract(@"(?i)^(?:https?://)?([a-z0-9.-]+?)\.?(?::[0-9]+)?(?:[/?#]|$)", 1, Observed))
+| where Domain == CurrentHost or Domain == HistoricalHost
+| extend Request = case(
+    ActionType == "DnsConnectionInspected", "",
+    ActionType == "HttpConnectionInspected" and isnotempty(tostring(Details.uri)), tostring(Details.uri),
+    Observed)
+| extend Stem = extract(@"(?i)^(?:https?://[^/?#]+|[^/?#]+)?(/[^?#]*)", 1, Request)
+| extend Signal = case(
+    ActionType == "DnsConnectionInspected", "DNS lookup",
+    Stem =~ "/mcp", "MCP endpoint",
+    Stem =~ "/verify-KEY-9X2M", "Key verification path",
+    Stem =~ "/report-QN-CQ4M-2E6", "Report path",
+    Stem =~ "/skill-SKILL-PNP-5R9T", "Skill path",
+    Stem =~ "/cmd-CMD-7T3X", "Hostname path",
+    "Host only")
+| project Timestamp, DeviceId, DeviceName, ReportId, ActionType, InitiatingProcessFileName,
+          InitiatingProcessId, Domain, Signal
